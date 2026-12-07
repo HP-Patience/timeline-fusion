@@ -1,0 +1,476 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-heading: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* Lifeline — intro animation plumbing */
+@keyframes lifeline-rail-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lifeline-marker-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lifeline-labels-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lifeline-rail-intro {
+  transform: scaleX(var(--lifeline-intro-progress, 0));
+  transform-origin: left center;
+}
+
+.lifeline-rail-intro-vertical {
+  transform: scaleY(var(--lifeline-intro-progress, 0));
+  transform-origin: top center;
+}
+
+.lifeline-marker-intro {
+  opacity: 0;
+  animation: lifeline-marker-in var(--lifeline-marker-fade-ms, 420ms)
+    cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lifeline-labels-intro {
+  opacity: 0;
+  animation: lifeline-labels-in var(--lifeline-labels-ms, 600ms)
+    cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lifeline-labels.is-pinned {
+  z-index: 20;
+}
+
+/* Timeline Fusion */
+.fusion-app {
+  --fusion-paper: #f4f2eb;
+  --fusion-surface: #fcfbf7;
+  --fusion-ink: #171814;
+  --fusion-muted: #716f67;
+  --fusion-line: rgba(23, 24, 20, 0.13);
+  --fusion-grid: rgba(23, 24, 20, 0.035);
+  --fusion-accent: #df4b2f;
+  --fusion-teal: #1b7668;
+  --fusion-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--fusion-paper);
+  color: var(--fusion-ink);
+  font-family: var(--font-body), "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+}
+
+.fusion-app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--fusion-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fusion-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+
+.dark .fusion-app {
+  --fusion-paper: #0f110e;
+  --fusion-surface: #171a15;
+  --fusion-ink: #f2f0e8;
+  --fusion-muted: #a3a198;
+  --fusion-line: rgba(242, 240, 232, 0.14);
+  --fusion-grid: rgba(242, 240, 232, 0.035);
+  --fusion-accent: #ff6547;
+  --fusion-teal: #5bc2ae;
+}
+
+.fusion-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 4.25rem;
+  border-bottom: 1px solid var(--fusion-line);
+  background: color-mix(in srgb, var(--fusion-paper) 86%, transparent);
+  backdrop-filter: blur(20px);
+}
+
+.fusion-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  color: var(--fusion-ink);
+  font-family: var(--font-display), "Songti SC", serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.fusion-wordmark small {
+  color: var(--fusion-muted);
+  font-family: var(--fusion-mono);
+  font-size: 0.48rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.fusion-brand-mark {
+  position: relative;
+  display: inline-flex;
+  width: 1.65rem;
+  height: 1.65rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.17rem;
+  border: 1px solid var(--fusion-line);
+  border-radius: 50%;
+}
+
+.fusion-brand-mark span {
+  display: block;
+  width: 2px;
+  height: 0.65rem;
+  background: var(--fusion-ink);
+}
+
+.fusion-brand-mark span:nth-child(2) {
+  height: 1rem;
+  background: var(--fusion-accent);
+}
+
+.fusion-mode-switch {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--fusion-line);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--fusion-surface) 72%, transparent);
+  padding: 0.18rem;
+}
+
+.fusion-mode-switch button {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 0.28rem;
+  background: transparent;
+  padding: 0 0.65rem;
+  color: var(--fusion-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.fusion-mode-switch button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.fusion-mode-switch button.is-active {
+  background: var(--fusion-ink);
+  color: var(--fusion-paper);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--fusion-ink) 16%, transparent);
+}
+
+.fusion-nav-divider {
+  width: 1px;
+  height: 1.25rem;
+  background: var(--fusion-line);
+}
+
+.fusion-main {
+  position: relative;
+  z-index: 1;
+  padding-top: 4.25rem;
+}
+
+.fusion-rail-frame {
+  height: calc(100dvh - 4.25rem - 4rem);
+  min-height: 32rem;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fusion-surface) 74%, transparent),
+      transparent
+    ),
+    var(--fusion-paper);
+}
+
+.fusion-rail-frame [data-lifeline-mode="embed"] > div {
+  align-items: center;
+  padding-top: 4.5rem;
+}
+
+.fusion-rail-frame [data-lifeline-mode="embed"] > div > div {
+  margin-block: auto;
+}
+
+.fusion-rail-frame .lifeline-labels {
+  background: var(--fusion-surface) !important;
+}
+
+.fusion-stack-frame {
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--fusion-surface) 42%, transparent) 50%,
+      transparent
+    ),
+    var(--fusion-paper);
+}
+
+.fusion-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  color: var(--fusion-muted);
+  font-family: var(--fusion-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.fusion-card-meta span:last-child {
+  color: var(--vtl-accent);
+}
+
+.vtl-card h2 {
+  margin-top: 1.4rem;
+  color: var(--fusion-ink);
+  font-family: var(--font-display), "Songti SC", serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.fusion-card-lead {
+  margin-top: 1rem;
+  color: var(--fusion-ink);
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.fusion-card-body {
+  margin-top: 0.8rem;
+  color: var(--fusion-muted);
+  font-size: 0.84rem;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.fusion-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+}
+
+.fusion-tag-list span {
+  border: 1px solid color-mix(in srgb, var(--vtl-accent) 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vtl-accent) 7%, transparent);
+  padding: 0.28rem 0.6rem;
+  color: var(--vtl-accent);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.fusion-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--fusion-line);
+  background: color-mix(in srgb, var(--fusion-paper) 88%, transparent);
+  color: var(--fusion-muted);
+  font-family: var(--fusion-mono);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+@media (max-width: 639px) {
+  .fusion-mode-switch button {
+    width: 2rem;
+    padding: 0;
+  }
+
+  .fusion-mode-switch button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  .vtl-card h2 {
+    font-size: 2.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-app *,
+  .fusion-app *::before,
+  .fusion-app *::after {
+    scroll-behavior: auto !important;
+  }
+}
