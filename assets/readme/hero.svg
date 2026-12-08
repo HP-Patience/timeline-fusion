@@ -1,125 +1,153 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="1200" height="420" viewBox="0 0 1200 420"
+     width="1200" height="540" viewBox="0 0 1200 540"
      role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">时间折页 Timeline Fusion</title>
   <desc id="hero-desc">一套数据，两种阅读尺度。横向长卷沿时间推进，竖向章节在居中轴线上展开。</desc>
 
   <defs>
     <pattern id="paper-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#f4f2eb" stroke-opacity=".055"/>
+      <path d="M32 0H0V32" fill="none" stroke="#f4f2eb" stroke-opacity=".05"/>
     </pattern>
   </defs>
 
-  <rect width="1200" height="420" rx="22" fill="#151613"/>
-  <rect width="1200" height="420" rx="22" fill="url(#paper-grid)"/>
+  <rect width="1200" height="540" rx="22" fill="#151613"/>
+  <rect width="1200" height="540" rx="22" fill="url(#paper-grid)"/>
   <rect x="56" y="50" width="74" height="6" rx="3" fill="#df4b2f"/>
 
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
-    <text x="56" y="98" fill="#a3a198"
+    <text x="56" y="98" fill="#bbb8ae"
           font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
-          font-size="19" font-weight="700">NEXT.JS / CHRONICLE SYSTEM</text>
+          font-size="18" font-weight="700">NEXT.JS / CHRONICLE SYSTEM</text>
 
-    <text x="56" y="172" fill="#f4f2eb" font-size="70" font-weight="700">
+    <text x="56" y="176" fill="#f4f2eb" font-size="70" font-weight="700">
       时间折页
     </text>
 
-    <text x="56" y="225" fill="#f4f2eb"
+    <text x="56" y="230" fill="#f4f2eb"
           font-family="Georgia,'Songti SC',serif" font-size="33">
       一条时间线，两种阅读尺度。
     </text>
 
-    <text x="56" y="270" fill="#a3a198" font-size="21">
+    <text x="56" y="278" fill="#bcb8ad" font-size="21">
       横向长卷观察全貌，竖向章节停留细节。
     </text>
 
-    <text x="56" y="300" fill="#a3a198" font-size="21">
+    <text x="56" y="308" fill="#bcb8ad" font-size="21">
       切换视图，时间坐标保持不变。
     </text>
 
-    <g transform="translate(56 350)">
+    <g transform="translate(56 414)">
       <rect width="146" height="34" rx="7" fill="#f4f2eb"/>
       <text x="73" y="23" fill="#151613" text-anchor="middle"
             font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
             font-size="18" font-weight="700">LIFELINE</text>
     </g>
 
-    <g transform="translate(214 350)">
+    <g transform="translate(214 414)">
       <rect width="240" height="34" rx="7" fill="none"
-            stroke="#f4f2eb" stroke-opacity=".22"/>
+            stroke="#f4f2eb" stroke-opacity=".3"/>
       <text x="120" y="23" fill="#f4f2eb" text-anchor="middle"
             font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
             font-size="18" font-weight="700">REACT VERTICAL TIMELINE</text>
     </g>
   </g>
 
-  <g transform="translate(640 82)">
-    <text x="0" y="0" fill="#a3a198"
+  <path d="M578 76V456" stroke="#f4f2eb" stroke-opacity=".1"/>
+
+  <g transform="translate(616 82)">
+    <text x="0" y="18" fill="#c5c1b7"
           font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
-          font-size="18" font-weight="700">HORIZONTAL REGISTER</text>
+          font-size="16" font-weight="700">HORIZONTAL REGISTER</text>
 
-    <path d="M4 63H500" stroke="#f4f2eb" stroke-opacity=".2" stroke-dasharray="3 5"/>
-    <path d="M4 63H316" stroke="#df4b2f" stroke-width="3"/>
+    <path d="M14 82H498" stroke="#f4f2eb" stroke-opacity=".25"
+          stroke-dasharray="3 6"/>
+    <path d="M14 82H498" stroke="#df4b2f" stroke-width="3"/>
 
-    <g transform="translate(4 42)">
+    <g transform="translate(14 61)">
       <circle r="8" fill="#151613" stroke="#df4b2f" stroke-width="3"/>
-      <rect x="-52" y="24" width="178" height="122" rx="8"
-            fill="#22241f" stroke="#f4f2eb" stroke-opacity=".16"/>
-      <text x="-36" y="51" fill="#df4b2f"
-            font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
-            font-size="16" font-weight="700">2016 / 纸面</text>
-      <text x="-36" y="83" fill="#f4f2eb" font-size="24" font-weight="700">第一根线</text>
-      <text x="-36" y="110" fill="#a3a198" font-size="18">让散落的片段有了方向。</text>
-      <text x="-36" y="134" fill="#a3a198" font-size="18">时间由此开始排列。</text>
+      <path d="M0 21V31" stroke="#df4b2f" stroke-opacity=".55"/>
     </g>
 
-    <g transform="translate(188 42)">
+    <g transform="translate(244 61)">
       <circle r="8" fill="#151613" stroke="#167a68" stroke-width="3"/>
+      <path d="M0 21V31" stroke="#167a68" stroke-opacity=".7"/>
     </g>
 
-    <g transform="translate(360 42)">
-      <circle r="8" fill="#151613" stroke="#f4f2eb" stroke-opacity=".38" stroke-width="3"/>
-      <rect x="0" y="24" width="146" height="98" rx="8"
-            fill="#22241f" stroke="#f4f2eb" stroke-opacity=".12"/>
-      <text x="16" y="51" fill="#a3a198"
+    <g transform="translate(498 61)">
+      <circle r="8" fill="#151613" stroke="#d8d4ca" stroke-width="3"/>
+      <path d="M0 21V31" stroke="#d8d4ca" stroke-opacity=".45"/>
+    </g>
+
+    <g>
+      <rect x="-4" y="110" width="166" height="116" rx="8"
+            fill="#252720" stroke="#f4f2eb" stroke-opacity=".18"/>
+      <text x="14" y="137" fill="#df6a50"
             font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
-            font-size="16" font-weight="700">2020 / 转折</text>
-      <text x="16" y="83" fill="#f4f2eb" font-size="23" font-weight="700">横向拉开</text>
-      <text x="16" y="108" fill="#a3a198" font-size="18">滚动成为叙事。</text>
+            font-size="15" font-weight="700">2016 / 纸面</text>
+      <text x="14" y="168" fill="#f4f2eb" font-size="23" font-weight="700">第一根线</text>
+      <text x="14" y="196" fill="#c7c3b9" font-size="17">碎片有了方向。</text>
+      <text x="14" y="218" fill="#c7c3b9" font-size="17">时间开始排列。</text>
     </g>
 
-    <text x="0" y="223" fill="#a3a198"
+    <g>
+      <rect x="176" y="110" width="166" height="116" rx="8"
+            fill="#252720" stroke="#f4f2eb" stroke-opacity=".18"/>
+      <text x="194" y="137" fill="#5bc2ae"
+            font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
+            font-size="15" font-weight="700">2018 / 结构</text>
+      <text x="194" y="168" fill="#f4f2eb" font-size="23" font-weight="700">网格呼吸</text>
+      <text x="194" y="196" fill="#c7c3b9" font-size="17">让时间拥有疏密。</text>
+      <text x="194" y="218" fill="#c7c3b9" font-size="17">节点有了节奏。</text>
+    </g>
+
+    <g>
+      <rect x="352" y="110" width="166" height="116" rx="8"
+            fill="#252720" stroke="#f4f2eb" stroke-opacity=".18"/>
+      <text x="370" y="137" fill="#c5c1b7"
+            font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
+            font-size="15" font-weight="700">2020 / 转折</text>
+      <text x="370" y="168" fill="#f4f2eb" font-size="23" font-weight="700">横向拉开</text>
+      <text x="370" y="196" fill="#c7c3b9" font-size="17">滚动成为叙事。</text>
+      <text x="370" y="218" fill="#c7c3b9" font-size="17">全貌由此展开。</text>
+    </g>
+
+    <path d="M0 260H528" stroke="#f4f2eb" stroke-opacity=".12"/>
+
+    <text x="0" y="292" fill="#c5c1b7"
           font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
-          font-size="18" font-weight="700">VERTICAL REGISTER</text>
+          font-size="16" font-weight="700">VERTICAL REGISTER</text>
 
-    <path d="M250 244V342" stroke="#f4f2eb" stroke-opacity=".18"/>
-    <path d="M250 244V318" stroke="#167a68" stroke-width="2"/>
+    <path d="M264 312V415" stroke="#f4f2eb" stroke-opacity=".22"/>
+    <path d="M264 312V394" stroke="#167a68" stroke-width="2"/>
 
-    <g transform="translate(250 252)">
-      <circle r="17" fill="#151613" stroke="#df4b2f" stroke-width="2"/>
-      <path d="M-8-6L8-6L-2 7Z" fill="none" stroke="#df4b2f" stroke-width="2"/>
+    <g transform="translate(264 320)">
+      <circle r="16" fill="#151613" stroke="#df4b2f" stroke-width="2"/>
+      <path d="M-7-5L7-5L-1 7Z" fill="none" stroke="#df4b2f" stroke-width="2"/>
+      <path d="M16 0H32" stroke="#df4b2f" stroke-opacity=".5"/>
     </g>
 
-    <g transform="translate(250 318)">
-      <circle r="17" fill="#151613" stroke="#167a68" stroke-width="2"/>
+    <g transform="translate(264 396)">
+      <circle r="16" fill="#151613" stroke="#167a68" stroke-width="2"/>
       <path d="M-8 4V-8M-2-4L3-8M3 0L-2 5L8 8" fill="none"
             stroke="#167a68" stroke-width="2"/>
+      <path d="M-16 0H-34" stroke="#167a68" stroke-opacity=".55"/>
     </g>
 
-    <g font-size="18">
-      <rect x="292" y="218" width="170" height="62" rx="7"
-            fill="#22241f" stroke="#f4f2eb" stroke-opacity=".13"/>
-      <text x="310" y="246" fill="#f4f2eb" font-size="20" font-weight="700">第一根线</text>
-      <text x="310" y="266" fill="#a3a198">纸面 / 2016</text>
+    <g font-size="17">
+      <rect x="288" y="292" width="230" height="58" rx="7"
+            fill="#252720" stroke="#f4f2eb" stroke-opacity=".18"/>
+      <text x="306" y="317" fill="#f4f2eb" font-size="19" font-weight="700">第一根线</text>
+      <text x="306" y="337" fill="#c7c3b9">纸面 / 2016</text>
 
-      <rect x="36" y="294" width="174" height="62" rx="7"
-            fill="#22241f" stroke="#f4f2eb" stroke-opacity=".13"/>
-      <text x="54" y="322" fill="#f4f2eb" font-size="20" font-weight="700">网格呼吸</text>
-      <text x="54" y="342" fill="#a3a198">结构 / 2018</text>
+      <rect x="0" y="366" width="230" height="58" rx="7"
+            fill="#252720" stroke="#f4f2eb" stroke-opacity=".18"/>
+      <text x="18" y="391" fill="#f4f2eb" font-size="19" font-weight="700">网格呼吸</text>
+      <text x="18" y="411" fill="#c7c3b9">结构 / 2018</text>
     </g>
   </g>
 
-  <g transform="translate(1044 34)">
-    <text x="0" y="0" fill="#a3a198" text-anchor="middle"
+  <g transform="translate(1124 34)">
+    <text x="0" y="0" fill="#bbb8ae" text-anchor="middle"
           font-family="ui-monospace,SFMono-Regular,Menlo,monospace"
           font-size="16" font-weight="700">01—02</text>
     <text x="0" y="21" fill="#df4b2f" text-anchor="middle"
