@@ -22,17 +22,24 @@ export function VerticalTimeline({
 
 export function VerticalTimelineElement({
   year,
+  date,
+  eventCount = 0,
   icon,
   accent,
   className,
   children,
 }: {
   year: number
+  date?: string
+  eventCount?: number
   icon: ReactNode
   accent: string
   className?: string
   children: ReactNode
 }) {
+  const dateTime = date ?? String(year)
+  const dateLabel = date?.replaceAll("-", ".") ?? year
+
   const { ref, inView } = useInView({
     rootMargin: "0px 0px -12% 0px",
     triggerOnce: true,
@@ -46,10 +53,13 @@ export function VerticalTimelineElement({
     >
       <span className="vtl-node" aria-hidden="true">
         {icon}
+        {eventCount > 1 && (
+          <span className="vtl-node-count">{eventCount}</span>
+        )}
       </span>
 
-      <time className="vtl-date" dateTime={String(year)}>
-        {year}
+      <time className="vtl-date" dateTime={dateTime}>
+        {dateLabel}
       </time>
 
       <article className="vtl-card">{children}</article>

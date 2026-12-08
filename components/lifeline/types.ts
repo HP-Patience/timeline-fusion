@@ -52,6 +52,14 @@ export type LifelineEventEffect = "fireworks" | "fireworks-argentina"
  * and/or a click-triggered easter egg effect.
  */
 export interface LifelineEventObject {
+  /** Stable key for events that share the same date. */
+  id?: string
+  /** ISO timestamp used for ordering events inside a date group. */
+  occurredAt?: string
+  /** Human-readable time; use for "09:30" or "时间未记录". */
+  time?: string
+  /** Short event title shown above the event body. */
+  title?: string
   text: string | LifelineEventSegment[]
   image?: LifelineEventImage
   effect?: LifelineEventEffect
@@ -66,6 +74,8 @@ export interface LifelineMarker {
   id: string
   /** Position on the numeric axis — a year, or any sequential unit (e.g. tournament day). */
   year: number
+  /** ISO date for a group whose events all happened on the same day. */
+  date?: string
   /** Shown above the label; defaults to year - birthYear. Strings allowed for round tags etc. */
   age?: number | string
   /** Shown in place of the raw year — e.g. "Jun 16" on a day-based timeline. */

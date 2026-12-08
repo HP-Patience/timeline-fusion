@@ -35,6 +35,22 @@ export function getLifelineEventEffect(
   return undefined
 }
 
+export function getLifelineEventTitle(event: LifelineEvent) {
+  if (typeof event === "object" && !Array.isArray(event) && "title" in event) {
+    return event.title
+  }
+
+  return undefined
+}
+
+export function getLifelineEventTime(event: LifelineEvent) {
+  if (typeof event === "object" && !Array.isArray(event) && "time" in event) {
+    return event.time
+  }
+
+  return undefined
+}
+
 export function LifelineEventText({
   event,
   className,
@@ -100,6 +116,15 @@ export function LifelineEventMedia({
 }
 
 export function getLifelineEventKey(event: LifelineEvent, index: number) {
+  if (
+    typeof event === "object" &&
+    !Array.isArray(event) &&
+    "id" in event &&
+    event.id
+  ) {
+    return event.id
+  }
+
   const content = getEventContent(event)
 
   if (typeof content === "string") return `${index}-${content}`

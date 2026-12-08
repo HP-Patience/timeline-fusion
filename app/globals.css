@@ -415,6 +415,133 @@
   letter-spacing: 0;
 }
 
+.fusion-event-group {
+  margin-top: 1.5rem;
+  border-top: 1px solid
+    color-mix(in srgb, var(--fusion-ink) 11%, transparent);
+  padding-top: 1rem;
+}
+
+.fusion-event-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--fusion-muted);
+  font-family: var(--fusion-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fusion-event-group-head span:last-child {
+  color: var(--vtl-accent);
+}
+
+.fusion-event-list {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fusion-event-list::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.22rem;
+  width: 1px;
+  background: color-mix(in srgb, var(--vtl-accent) 24%, transparent);
+}
+
+.fusion-event-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.7rem minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+.fusion-event-dot {
+  position: relative;
+  z-index: 1;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.3rem;
+  border: 1px solid
+    color-mix(in srgb, var(--vtl-accent) 70%, transparent);
+  border-radius: 999px;
+  background: var(--fusion-surface);
+}
+
+.fusion-event-time {
+  color: var(--fusion-muted);
+  font-family: var(--fusion-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fusion-event-item h3 {
+  margin-top: 0.25rem;
+  color: var(--fusion-ink);
+  font-size: 0.86rem;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.fusion-event-item p {
+  margin-top: 0.3rem;
+  color: var(--fusion-muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.fusion-event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.fusion-event-tags span {
+  border: 1px solid
+    color-mix(in srgb, var(--vtl-accent) 22%, transparent);
+  border-radius: 999px;
+  padding: 0.16rem 0.46rem;
+  color: var(--vtl-accent);
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.fusion-event-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  color: var(--fusion-muted);
+  font-family: var(--fusion-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: color 180ms ease;
+}
+
+.fusion-event-toggle:hover {
+  color: var(--fusion-ink);
+}
+
+.fusion-event-toggle svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  transition: transform 180ms ease;
+}
+
 .fusion-tag-list {
   display: flex;
   flex-wrap: wrap;
