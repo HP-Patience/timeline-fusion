@@ -17,7 +17,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/showcase.png" width="100%" alt="时间折页的横向长卷、竖向章节与移动端界面">
+  <img src="./assets/readme/showcase-rail.png" width="100%" alt="时间折页长卷视图：沿时间坐标横向浏览完整经历">
+</p>
+
+<p align="center">
+  <img src="./assets/readme/showcase-stack.png" width="100%" alt="时间折页章节视图：黑夜模式下沿中轴阅读事件细节">
 </p>
 ## 它解决什么
 
