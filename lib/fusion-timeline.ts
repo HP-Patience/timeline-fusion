@@ -8,9 +8,19 @@ export type FusionIconName =
   | "layers"
   | "merge"
 
+export interface FusionTimelineEvent {
+  id: string
+  occurredAt?: string
+  time?: string
+  title: string
+  body?: string
+  tags?: string[]
+}
+
 export interface FusionMilestone {
   id: string
   year: number
+  date?: string
   era: string
   title: string
   excerpt: string
@@ -18,6 +28,7 @@ export interface FusionMilestone {
   tags: string[]
   accent: string
   icon: FusionIconName
+  events?: FusionTimelineEvent[]
 }
 
 export const fusionMilestones: FusionMilestone[] = [
@@ -79,6 +90,7 @@ export const fusionMilestones: FusionMilestone[] = [
   {
     id: "fusion",
     year: 2026,
+    date: "2026-06-18",
     era: "汇合",
     title: "两条时间线汇合",
     excerpt: "横向的旅程与竖向的章节，共用同一组时间坐标。",
@@ -86,6 +98,28 @@ export const fusionMilestones: FusionMilestone[] = [
     tags: ["融合", "双视图", "同一数据"],
     accent: "#d8462b",
     icon: "merge",
+    events: [
+      {
+        id: "rail-archive",
+        occurredAt: "2026-06-18T09:30:00+08:00",
+        time: "09:30",
+        title: "横向长卷归档",
+        body: "完整经历被压缩成一条可拖动的坐标轴。",
+      },
+      {
+        id: "stack-chapter",
+        occurredAt: "2026-06-18T14:00:00+08:00",
+        time: "14:00",
+        title: "竖向章节接入",
+        body: "同一天的事件沿中轴展开，并保留各自的顺序。",
+      },
+      {
+        id: "same-day-record",
+        time: "时间未记录",
+        title: "首个同点多事件案例",
+        body: "一个日期节点承载多个事件，而不是生成重复节点。",
+      },
+    ],
   },
 ]
 
@@ -95,8 +129,16 @@ export const fusionLifeline = {
   markers: fusionMilestones.map<LifelineMarker>((milestone) => ({
     id: milestone.id,
     year: milestone.year,
-    label: String(milestone.year),
-    events: [`${milestone.title} — ${milestone.excerpt}`],
+    date: milestone.date,
+    label: milestone.date?.replaceAll("-", ".") ?? String(milestone.year),
+    events:
+      milestone.events?.map((event) => ({
+        id: event.id,
+        occurredAt: event.occurredAt,
+        time: event.time,
+        title: event.title,
+        text: event.body ?? event.title,
+      })) ?? [`${milestone.title} — ${milestone.excerpt}`],
   })),
 }
 
