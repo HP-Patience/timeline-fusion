@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="时间折页：一条时间线，两种阅读尺度">
+  <img src="./assets/readme/hero.png" width="100%" alt="时间折页：一条时间线，两种阅读尺度">
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 - **主题**：提供明暗模式，时间线与页面共用同一套视觉变量。
 
 <p align="center">
-  <img src="./assets/readme/section-proof.svg" width="100%" alt="长卷与章节两种视图">
+  <img src="./assets/readme/section-proof.png" width="100%" alt="长卷与章节两种视图">
 </p>
 
 ## 本地运行
@@ -56,7 +56,7 @@ bun run start
 ```
 
 <p align="center">
-  <img src="./assets/readme/section-run.svg" width="100%" alt="安装依赖并启动开发服务器">
+  <img src="./assets/readme/section-run.png" width="100%" alt="安装依赖并启动开发服务器">
 </p>
 
 ## 实现方式
