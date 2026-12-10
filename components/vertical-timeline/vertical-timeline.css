@@ -110,16 +110,6 @@
     transform 300ms ease;
 }
 
-.vtl-card::after {
-  content: "";
-  position: absolute;
-  top: 1.55rem;
-  right: 100%;
-  width: 1.5rem;
-  height: 1px;
-  background: color-mix(in srgb, var(--vtl-accent) 60%, transparent);
-}
-
 .vtl-card:hover {
   border-color: color-mix(in srgb, var(--vtl-accent) 45%, transparent);
   box-shadow: 0 28px 70px rgba(19, 18, 16, 0.12);
@@ -180,16 +170,6 @@
   .vtl-card {
     width: calc(50% - 4.5rem);
     padding: 2rem;
-  }
-
-  .vtl-card::after {
-    top: 1.75rem;
-    width: 4.5rem;
-  }
-
-  .vtl-item:nth-child(even) .vtl-card::after {
-    right: auto;
-    left: 100%;
   }
 }
 

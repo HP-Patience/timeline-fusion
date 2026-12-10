@@ -54,13 +54,16 @@ export type LifelineEventEffect = "fireworks" | "fireworks-argentina"
 export interface LifelineEventObject {
   /** Stable key for events that share the same date. */
   id?: string
-  /** ISO timestamp used for ordering events inside a date group. */
+  /** Known calendar date, as YYYY-MM or YYYY-MM-DD. */
+  date?: string
+  /** ISO timestamp used for the event's local date, time, and order within the day. */
   occurredAt?: string
   /** Human-readable time; use for "09:30" or "时间未记录". */
   time?: string
   /** Short event title shown above the event body. */
   title?: string
   text: string | LifelineEventSegment[]
+  participants?: LifelineMetPerson[]
   image?: LifelineEventImage
   effect?: LifelineEventEffect
 }
@@ -119,4 +122,5 @@ export interface LifelineProps {
   className?: string
   title?: string
   mode?: LifelineMode
+  collapseMultiEventMarkers?: boolean
 }

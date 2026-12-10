@@ -184,6 +184,81 @@
   z-index: 20;
 }
 
+.lifeline-annotation {
+  --annotation-rule: color-mix(in srgb, var(--fusion-ink, currentColor) 22%, transparent);
+  --annotation-label-indent: 0.75rem;
+  --annotation-list-indent: 1.65rem;
+  position: relative;
+  order: -1;
+  width: 100%;
+}
+
+.lifeline-annotation::before {
+  position: absolute;
+  inset: -0.5rem auto 0.3rem 0;
+  border-inline-start: 1px solid var(--annotation-rule);
+  content: "";
+  pointer-events: none;
+}
+
+.lifeline-annotation-trigger {
+  position: relative;
+  padding-inline: var(--annotation-label-indent);
+  color: var(--fusion-ink, currentColor);
+}
+
+.lifeline-annotation-trigger:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.lifeline-annotation-list {
+  padding: 0.25rem 0.25rem 0.45rem var(--annotation-list-indent);
+  color: var(--fusion-muted, currentColor);
+  overflow-wrap: anywhere;
+}
+
+.lifeline-annotation-number {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--annotation-label-indent) - var(--annotation-list-indent));
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lifeline-annotation-chevron {
+    transition: rotate 160ms ease-out;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .lifeline-annotation {
+      interpolate-size: allow-keywords;
+    }
+
+    .lifeline-annotation::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        content-visibility 220ms allow-discrete;
+    }
+
+    .lifeline-annotation[open]::details-content {
+      block-size: auto;
+    }
+
+    .lifeline-annotation-list {
+      opacity: 0;
+      transition: opacity 140ms ease-out;
+    }
+
+    .lifeline-annotation[open] > .lifeline-annotation-list {
+      opacity: 1;
+    }
+  }
+}
+
 /* Timeline Fusion */
 .fusion-app {
   --fusion-paper: #f4f2eb;
@@ -355,6 +430,23 @@
 
 .fusion-rail-frame [data-lifeline-mode="embed"] > div > div {
   margin-block: auto;
+}
+
+@media (min-width: 768px) {
+  .fusion-rail-frame {
+    height: auto;
+    min-height: max(32rem, calc(100dvh - 8.25rem));
+  }
+
+  .fusion-rail-frame [data-lifeline-mode="embed"],
+  .fusion-rail-frame [data-lifeline-mode="embed"] > div {
+    height: auto;
+  }
+
+  .fusion-rail-frame [data-lifeline-mode="embed"] > div {
+    /* Anchor the rail independently of the tallest expanded event list. */
+    padding-top: max(4.5rem, calc((100dvh - 27rem) / 2));
+  }
 }
 
 .fusion-rail-frame .lifeline-labels {

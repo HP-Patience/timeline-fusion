@@ -1,5 +1,6 @@
 import Image from "next/image"
-import type { LifelineMarker } from "./types"
+import type { ReactNode } from "react"
+import type { LifelineEvent, LifelineMarker } from "./types"
 
 export interface AggregatedLifelinePerson {
   name: string
@@ -39,6 +40,37 @@ function getInitials(name: string) {
     .map((part) => part[0])
     .join("")
     .slice(0, 2)
+}
+
+export function LifelineEventWithParticipants({
+  event,
+  children,
+}: {
+  event: LifelineEvent
+  children: ReactNode
+}) {
+  const participants =
+    typeof event === "string" || Array.isArray(event) ? undefined : event.participants
+  if (!participants?.length) return children
+
+  return (
+    <div className="flex items-start justify-between gap-2.5">
+      <div className="min-w-0">{children}</div>
+      <ul aria-label="事件参与者" className="flex max-w-[40%] shrink-0 flex-wrap justify-end gap-1">
+        {participants.map(({ name, photo }) => (
+          <li key={name} title={name} className="shrink-0">
+            {photo ? (
+              <Image src={photo} alt={name} width={24} height={24} className="size-6 rounded-full object-cover" />
+            ) : (
+              <span aria-label={name} role="img" className="grid size-6 place-items-center rounded-full bg-zinc-200 text-[10px] font-semibold text-zinc-800 dark:bg-zinc-700 dark:text-zinc-100">
+                {getInitials(name)}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
 }
 
 interface LifelinePeopleProps {

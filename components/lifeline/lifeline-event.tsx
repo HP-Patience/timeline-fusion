@@ -44,11 +44,9 @@ export function getLifelineEventTitle(event: LifelineEvent) {
 }
 
 export function getLifelineEventTime(event: LifelineEvent) {
-  if (typeof event === "object" && !Array.isArray(event) && "time" in event) {
-    return event.time
-  }
+  if (typeof event === "string" || Array.isArray(event)) return undefined
 
-  return undefined
+  return event.time ?? event.occurredAt?.match(/T(\d{2}:\d{2})/)?.[1]
 }
 
 export function LifelineEventText({

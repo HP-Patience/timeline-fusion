@@ -16,8 +16,11 @@ import {
   getLifelineEventEffect,
   getLifelineEventImage,
   getLifelineEventKey,
+  getLifelineEventTime,
+  getLifelineEventTitle,
   LifelineEventText,
 } from "./lifeline-event"
+import { LifelineEventGroup } from "./lifeline-event-group"
 import { useLifelineFireworks } from "./lifeline-fireworks"
 import {
   LifelineLightbox,
@@ -56,10 +59,18 @@ function RailTick() {
  * attached media becomes tappable: the media expands into the lightbox
  * from the event's text, framed by the poster image's real aspect.
  */
-function LifelineVerticalEvent({ event }: { event: LifelineEvent }) {
+function LifelineVerticalEvent({
+  event,
+  grouped,
+}: {
+  event: LifelineEvent
+  grouped: boolean
+}) {
   const fireworks = useLifelineFireworks()
   const image = getLifelineEventImage(event)
   const effect = getLifelineEventEffect(event)
+  const time = grouped ? undefined : getLifelineEventTime(event)
+  const title = grouped ? undefined : getLifelineEventTitle(event)
   const textRef = useRef<HTMLParagraphElement>(null)
   const aspectRef = useRef(3 / 4)
   const [lightboxStart, setLightboxStart] =
@@ -116,6 +127,16 @@ function LifelineVerticalEvent({ event }: { event: LifelineEvent }) {
               : undefined
         }
       >
+        {time && (
+          <span className="mb-1 block font-mono text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+            {time}
+          </span>
+        )}
+        {title && (
+          <strong className="mb-1 block font-semibold text-zinc-900 dark:text-zinc-100">
+            {title}
+          </strong>
+        )}
         <LifelineEventText event={event} />
         {image && (
           // Glued to the last word with a no-break space so the icon
@@ -160,6 +181,7 @@ const LifelineVerticalEntry = forwardRef<
     introDelay?: number
     introDuration?: number
     revealPending?: boolean
+    collapseMultiEventMarkers?: boolean
   }
 >(function LifelineVerticalEntry(
   {
@@ -169,10 +191,13 @@ const LifelineVerticalEntry = forwardRef<
     introDelay = 0,
     introDuration = 420,
     revealPending = false,
+    collapseMultiEventMarkers = false,
   },
   ref,
 ) {
   const age = marker.age ?? marker.year - birthYear
+  const label = marker.date ? String(marker.year) : marker.label ?? String(marker.year)
+  const grouped = marker.events.length > 1 && (Boolean(marker.date) || collapseMultiEventMarkers)
   const people = aggregateLifelinePeople(marker)
   const photos = marker.photos ?? []
   const hasContent = hasMarkerContent(marker) || photos.length > 0
@@ -195,7 +220,7 @@ const LifelineVerticalEntry = forwardRef<
     <li
       ref={ref}
       className={hasContent ? "pb-10" : "pb-3"}
-      aria-label={marker.label ?? `${marker.year}`}
+      aria-label={label}
     >
       <div
         className={cn(
@@ -221,15 +246,15 @@ const LifelineVerticalEntry = forwardRef<
           </div>
 
           <p className="whitespace-nowrap text-[15px] font-medium leading-5 tabular-nums text-zinc-500 transition-colors duration-300 dark:text-zinc-400">
-            {marker.label ?? marker.year}
+            <time dateTime={String(marker.year)}>{label}</time>
           </p>
         </div>
 
         {hasContent && (
-          <div className={`${GRID_CLASS} mt-6`}>
+          <div className={cn(GRID_CLASS, grouped ? "mt-1" : "mt-6")}>
             <div aria-hidden="true" />
             <div aria-hidden="true" />
-            <div className="min-w-0 text-zinc-500 transition-colors duration-300 dark:text-zinc-400">
+            <div className={cn("min-w-0 text-zinc-500 transition-colors duration-300 dark:text-zinc-400", grouped && "flex flex-col items-start")}>
               {marker.badges && marker.badges.length > 0 && (
                 <div className="mb-3 flex items-center justify-start gap-2">
                   {marker.badges.map((badge) => (
@@ -258,14 +283,13 @@ const LifelineVerticalEntry = forwardRef<
               )}
 
               {marker.events.length > 0 && (
-                <div className="space-y-4">
-                  {marker.events.map((event, index) => (
-                    <LifelineVerticalEvent
-                      key={getLifelineEventKey(event, index)}
-                      event={event}
-                    />
-                  ))}
-                </div>
+                <LifelineEventGroup
+                  marker={marker}
+                  grouped={grouped}
+                  renderEvent={(event, index, grouped) => (
+                    <LifelineVerticalEvent key={getLifelineEventKey(event, index)} event={event} grouped={grouped} />
+                  )}
+                />
               )}
 
               {photos.length > 0 && (
@@ -303,6 +327,7 @@ export function LifelineVertical({
   birthYear,
   title = "Lifeline",
   mode = "auto",
+  collapseMultiEventMarkers = false,
 }: LifelineProps) {
   // Only an explicit `mode` embeds the vertical layout. `"auto"` measures
   // scrollability on desktop, but the mobile layout *is* a vertical
@@ -468,6 +493,7 @@ export function LifelineVertical({
               ref={(node) => setEntryRef(index, node)}
               marker={marker}
               birthYear={birthYear}
+              collapseMultiEventMarkers={collapseMultiEventMarkers}
               animateIntro={animateEntries}
               revealPending={showIntro && revealOnScroll}
               introDelay={intro.getMarkerDelay(index)}

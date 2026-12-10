@@ -727,6 +727,17 @@ export function useLifelineScroll(
         event.target instanceof Node && section.contains(event.target)
       gestureReleased.current = false
       boundaryHitAt.current = 0
+
+      // An uninterrupted wheel gesture keeps its original reading direction.
+      if (
+        gestureStartedHere.current &&
+        Math.abs(event.deltaY) >= Math.abs(event.deltaX) &&
+        event.target instanceof Element &&
+        event.target.closest("details[data-lifeline-event-group][open]") &&
+        resolveMode()
+      ) {
+        release()
+      }
     }
 
     const onWheel = (event: WheelEvent) => {

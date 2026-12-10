@@ -1,7 +1,7 @@
 "use client"
 
-import { forwardRef, useState, type CSSProperties } from "react"
-import { ChevronDown, Film, Image as ImageIcon } from "lucide-react"
+import { forwardRef, type CSSProperties } from "react"
+import { Film, Image as ImageIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CompanyIcon } from "./company-icon"
 import {
@@ -12,6 +12,7 @@ import {
   getLifelineEventTitle,
   LifelineEventText,
 } from "./lifeline-event"
+import { LifelineEventGroup } from "./lifeline-event-group"
 import { useLifelineFireworks } from "./lifeline-fireworks"
 import { useLifelineHoverImage } from "./lifeline-hover-image"
 import { aggregateLifelinePeople, LifelinePeople } from "./lifeline-people"
@@ -24,20 +25,7 @@ interface LifelineMarkerColumnProps {
   animateIntro?: boolean
   introDelay?: number
   introDuration?: number
-}
-
-function getEventSortValue(event: LifelineMarker["events"][number]) {
-  if (
-    typeof event === "object" &&
-    !Array.isArray(event) &&
-    "occurredAt" in event &&
-    event.occurredAt
-  ) {
-    const timestamp = Date.parse(event.occurredAt)
-    if (Number.isFinite(timestamp)) return timestamp
-  }
-
-  return Number.POSITIVE_INFINITY
+  collapseMultiEventMarkers?: boolean
 }
 
 export const LifelineMarkerColumn = forwardRef<
@@ -51,6 +39,7 @@ export const LifelineMarkerColumn = forwardRef<
     animateIntro = false,
     introDelay = 0,
     introDuration = 420,
+    collapseMultiEventMarkers = false,
   },
   ref,
 ) {
@@ -58,24 +47,16 @@ export const LifelineMarkerColumn = forwardRef<
   const people = aggregateLifelinePeople(marker)
   const hoverImage = useLifelineHoverImage()
   const fireworks = useLifelineFireworks()
-  const isDateGroup = Boolean(marker.date && marker.events.length > 1)
-  const [isExpanded, setIsExpanded] = useState(false)
-  const orderedEvents = isDateGroup
-    ? [...marker.events].sort(
-        (left, right) => getEventSortValue(left) - getEventSortValue(right),
-      )
-    : marker.events
-  const visibleEvents =
-    isDateGroup && !isExpanded ? orderedEvents.slice(0, 1) : orderedEvents
-  const markerDateLabel =
-    marker.label ?? marker.date?.replaceAll("-", ".") ?? marker.year
+  const grouped = marker.events.length > 1 && (Boolean(marker.date) || collapseMultiEventMarkers)
+  const hasOverhangingPhoto = marker.photos?.some((photo) => (photo.y ?? 0) < 0)
+  const markerDateLabel = marker.date ? String(marker.year) : marker.label ?? String(marker.year)
 
   return (
     <div
       ref={ref}
       className="group relative shrink-0 pr-8 transition-opacity duration-300 ease-out will-change-opacity"
       style={{ width: minWidth }}
-      aria-label={markerDateLabel.toString()}
+      aria-label={markerDateLabel}
     >
       <div
         className={cn("relative", animateIntro && "lifeline-marker-intro")}
@@ -93,11 +74,6 @@ export const LifelineMarkerColumn = forwardRef<
           aria-hidden="true"
         >
           <span className="h-[10px] w-px bg-zinc-400 transition-colors duration-300 group-hover:bg-zinc-600 dark:bg-zinc-700 dark:group-hover:bg-zinc-400" />
-          {isDateGroup && (
-            <span className="grid h-4 min-w-4 place-items-center rounded-full bg-zinc-700 px-1 font-mono text-[9px] font-bold leading-none text-white dark:bg-zinc-200 dark:text-zinc-900">
-              {marker.events.length}
-            </span>
-          )}
         </div>
 
         <div className="flex w-full flex-col items-start text-left">
@@ -106,12 +82,7 @@ export const LifelineMarkerColumn = forwardRef<
           </p>
 
           <div className="mb-6 flex h-5 items-center gap-2 whitespace-nowrap text-[15px] font-medium leading-5 tabular-nums text-zinc-500 transition-colors duration-300 group-hover:text-black dark:group-hover:text-white">
-            <time dateTime={marker.date}>{markerDateLabel}</time>
-            {isDateGroup && (
-              <span className="font-mono text-[9px] font-bold uppercase leading-none tracking-[0.04em] text-zinc-400 dark:text-zinc-500">
-                {marker.events.length} events
-              </span>
-            )}
+            <time dateTime={String(marker.year)}>{markerDateLabel}</time>
           </div>
 
           <div className="relative w-full pb-10 text-zinc-500 transition-colors duration-300 group-hover:text-black dark:group-hover:text-zinc-300">
@@ -123,7 +94,10 @@ export const LifelineMarkerColumn = forwardRef<
                 in the overflow case — absorbed by the floor otherwise. */}
             <div
               className={cn(
-                "flex w-full flex-col items-start pt-6",
+                "flex w-full flex-col items-start",
+                hasOverhangingPhoto && marker.events.length > 0
+                  ? "pt-52"
+                  : grouped ? "pt-2" : "pt-6",
                 people.length > 0 &&
                   "min-h-[var(--lifeline-people-top)] pb-6",
               )}
@@ -155,18 +129,18 @@ export const LifelineMarkerColumn = forwardRef<
                 </div>
               )}
 
-              <div className="min-h-[3.25rem] space-y-4">
-                {visibleEvents.map((event, index) => {
+              <div className={cn("min-h-[3.25rem] w-full", grouped && "order-first")}>
+                <LifelineEventGroup marker={marker} grouped={grouped} renderEvent={(event, index, grouped) => {
                   const image = getLifelineEventImage(event)
                   const effect = getLifelineEventEffect(event)
-                  const eventTime = getLifelineEventTime(event)
-                  const eventTitle = getLifelineEventTitle(event)
+                  const eventTime = grouped ? undefined : getLifelineEventTime(event)
+                  const eventTitle = grouped ? undefined : getLifelineEventTitle(event)
 
                   return (
                     <p
                       key={getLifelineEventKey(event, index)}
                       className={cn(
-                        "max-w-[18rem] text-left text-[14px] leading-[1.55] tracking-[-0.01em]",
+                        "max-w-[18rem] text-left text-sm leading-[1.55] wrap-break-word",
                         effect && "cursor-pointer",
                       )}
                       data-lifeline-interactive={effect ? "" : undefined}
@@ -185,14 +159,14 @@ export const LifelineMarkerColumn = forwardRef<
                       }
                     >
                       {eventTime && (
-                        <span className="mb-1 block font-mono text-[10px] font-bold uppercase leading-none tracking-[0.04em] text-zinc-400 dark:text-zinc-500">
+                        <span className="mb-1 block font-mono text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
                           {eventTime}
                         </span>
                       )}
                       {eventTitle && (
-                        <span className="mb-1 block font-semibold text-current">
+                        <strong className="mb-1 block font-semibold text-zinc-900 dark:text-zinc-100">
                           {eventTitle}
-                        </span>
+                        </strong>
                       )}
                       <LifelineEventText event={event} />
                       {image && (
@@ -217,31 +191,7 @@ export const LifelineMarkerColumn = forwardRef<
                       )}
                     </p>
                   )
-                })}
-
-                {isDateGroup && (
-                  <button
-                    type="button"
-                    data-lifeline-interactive=""
-                    aria-expanded={isExpanded}
-                    onClick={() => setIsExpanded((current) => !current)}
-                    className="inline-flex items-center gap-1.5 text-left font-mono text-[10px] font-bold uppercase tracking-[0.04em] text-zinc-500 transition-colors duration-300 hover:text-black dark:text-zinc-500 dark:hover:text-white"
-                  >
-                    <span>
-                      {isExpanded
-                        ? "收起事件"
-                        : `查看全部 ${marker.events.length} 个事件`}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "h-3.5 w-3.5 transition-transform duration-300",
-                        isExpanded && "rotate-180",
-                      )}
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </button>
-                )}
+                }} />
               </div>
             </div>
 

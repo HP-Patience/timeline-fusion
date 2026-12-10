@@ -26,7 +26,7 @@ import {
   type FusionIconName,
   type FusionTimelineEvent,
 } from "@/lib/fusion-timeline"
-import { evilrabbitLifeline } from "@/lib/evilrabbit"
+import { evilrabbitLifeline, evilrabbitRailMarkers } from "@/lib/evilrabbit"
 
 type ViewMode = "rail" | "stack"
 
@@ -199,10 +199,11 @@ export function TimelineFusion() {
               aria-label="横向长卷视图"
             >
               <Lifeline
-                markers={evilrabbitLifeline.markers}
+                markers={evilrabbitRailMarkers}
                 birthYear={evilrabbitLifeline.birthYear}
                 title={evilrabbitLifeline.name}
                 mode="embed"
+                collapseMultiEventMarkers
                 className="h-full"
               />
             </motion.section>

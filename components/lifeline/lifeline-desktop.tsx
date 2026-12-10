@@ -21,6 +21,7 @@ export function LifelineDesktop({
   className,
   title = "Lifeline",
   mode = "auto",
+  collapseMultiEventMarkers = false,
 }: LifelineProps) {
   const widths = useMemo(
     () =>
@@ -178,6 +179,7 @@ export function LifelineDesktop({
                   marker={marker}
                   birthYear={birthYear}
                   minWidth={widths[index]}
+                  collapseMultiEventMarkers={collapseMultiEventMarkers}
                   animateIntro={showIntro}
                   introDelay={intro.getMarkerDelay(index)}
                   introDuration={intro.getMarkerFadeDuration(index)}

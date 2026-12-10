@@ -1,4 +1,5 @@
 import { defineLifeline } from "@/lib/lifeline-data"
+import type { LifelineEvent, LifelineMarker } from "@/components/lifeline/types"
 
 /**
  * The demo timeline — Evil Rabbit's own, mentors and met-in-person
@@ -277,3 +278,58 @@ const record = defineLifeline({
 })
 
 export const evilrabbitLifeline = record
+
+// Display titles for the grouped homepage view; the original event text stays intact.
+const railEventTitles: Record<string, string[]> = {
+  school: ["Primary school", "First basketball team"],
+  "tsya-identidad": ["TSYA web design department", "Freelance design at Identidad"],
+  viacom: ["Head of Design at Viacom", "Birth of Bruno"],
+  trimarchi: ["Trimarchi sponsorship", "MTV site redesigns"],
+  aerolab: ["Product design at Aerolab", "PopcornTime redesign", "Birth of Ninette"],
+  "zeit-day": ["First trip to San Francisco", "First ZEIT Day"],
+  vercel: ["ZEIT becomes Vercel", "Birth of Fadhila"],
+  "nextjs-2022": ["Next.js rebrand", "Next.js Conf ’22", "Visa approval", "Move to San Francisco"],
+  "v0-mobile": ["v0 mobile app design", "Marriage"],
+  today: ["Geist Pixel launch", "Eve branding", "Lifeline open source release"],
+}
+
+export const evilrabbitRailMarkers = record.markers.map<LifelineMarker>((marker) => {
+  // The upstream Geist release mentions October, without a specific day.
+  const date = marker.id === "geist" ? "2023-10" : undefined
+  const titles = railEventTitles[marker.id]
+  if (!date && !titles && !marker.met?.length && !marker.mentors?.length) return marker
+
+  const events = marker.events.map<LifelineEvent>((event, index) => {
+    const title = titles?.[index]
+    if (!title && !date) return event
+    return typeof event === "string" || Array.isArray(event)
+      ? { title, date, text: event }
+      : { ...event, title: event.title ?? title, date: event.date ?? date }
+  })
+
+  // Upstream records these relationships at year level, not against other events.
+  for (const person of marker.met ?? []) {
+    events.push({
+      id: `met-${person.name}`,
+      title: `Met ${person.name}`,
+      text: `Met ${person.name} in person.`,
+      participants: [person],
+    })
+  }
+
+  for (const person of marker.mentors ?? []) {
+    events.push({
+      id: `mentor-${person.name}`,
+      title: `${person.name} · Mentor`,
+      text: person.role ?? "Mentor",
+      participants: [person],
+    })
+  }
+
+  return {
+    ...marker,
+    events,
+    met: undefined,
+    mentors: undefined,
+  }
+})
