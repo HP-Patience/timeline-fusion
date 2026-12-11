@@ -464,6 +464,72 @@
     var(--fusion-paper);
 }
 
+.fusion-chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: 1rem 1.25rem 0;
+  color: var(--fusion-ink);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.fusion-chapter-nav button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.fusion-chapter-nav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.fusion-chapter-nav svg,
+.fusion-chapter-open svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.fusion-chapter-empty {
+  display: grid;
+  min-height: 16rem;
+  place-items: center;
+  color: var(--fusion-muted);
+  font-size: 0.9rem;
+}
+
+.fusion-chapter-open {
+  text-align: left;
+  cursor: pointer;
+}
+
+.fusion-chapter-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.fusion-chapter-open svg {
+  display: inline-block;
+  margin-inline-start: 0.45rem;
+  vertical-align: middle;
+  color: var(--fusion-muted);
+}
+
+.fusion-chapter-open:focus-visible::after {
+  outline: 2px solid var(--fusion-ink);
+  outline-offset: 3px;
+}
+
 .fusion-card-meta {
   display: flex;
   align-items: center;
@@ -477,6 +543,7 @@
 }
 
 .fusion-card-meta span:last-child {
+  margin-inline-start: auto;
   color: var(--vtl-accent);
 }
 
@@ -507,6 +574,31 @@
   letter-spacing: 0;
 }
 
+.fusion-chapter-overview {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fusion-chapter-overview h3 {
+  color: var(--fusion-ink);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.fusion-chapter-overview time {
+  color: var(--fusion-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fusion-chapter-overview .fusion-card-body {
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
 .fusion-event-group {
   margin-top: 1.5rem;
   border-top: 1px solid
@@ -514,27 +606,11 @@
   padding-top: 1rem;
 }
 
-.fusion-event-group-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--fusion-muted);
-  font-family: var(--fusion-mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.fusion-event-group-head span:last-child {
-  color: var(--vtl-accent);
-}
-
 .fusion-event-list {
   position: relative;
   display: grid;
   gap: 1rem;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -612,16 +688,25 @@
 }
 
 .fusion-event-toggle {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.85rem;
+  gap: 0.5rem;
   color: var(--fusion-muted);
-  font-family: var(--fusion-mono);
-  font-size: 0.6rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  transition: color 180ms ease;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fusion-event-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.fusion-event-toggle:focus-visible {
+  outline: 2px solid var(--fusion-ink);
+  outline-offset: 3px;
 }
 
 .fusion-event-toggle:hover {
@@ -631,7 +716,43 @@
 .fusion-event-toggle svg {
   width: 0.85rem;
   height: 0.85rem;
-  transition: transform 180ms ease;
+}
+
+.fusion-event-disclosure[open] > summary svg {
+  rotate: 180deg;
+}
+
+.fusion-event-disclosure > .fusion-event-list {
+  margin-top: 0.6rem;
+}
+
+html:has(.lifeline-click-lightbox[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fusion-event-toggle svg {
+    transition: rotate 160ms ease-out;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .fusion-event-disclosure {
+      interpolate-size: allow-keywords;
+    }
+
+    .fusion-event-disclosure::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 140ms ease-out, content-visibility 220ms allow-discrete;
+    }
+
+    .fusion-event-disclosure[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
 }
 
 .fusion-tag-list {
@@ -681,6 +802,10 @@
 }
 
 @media (min-width: 1024px) {
+  .fusion-chapter-nav {
+    padding-inline: 2.5rem;
+  }
+
   .vtl-card h2 {
     font-size: 2.15rem;
   }

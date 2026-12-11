@@ -1,10 +1,11 @@
 "use client"
 
-import { useId, useMemo, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import Link from "next/link"
 import {
-  ChevronDown,
+  ArrowLeft,
+  ArrowRight,
   Combine,
   Grid3X3,
   Layers3,
@@ -15,6 +16,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { Lifeline } from "@/components/lifeline/lifeline"
+import { LifelineEventWithParticipants } from "@/components/lifeline/lifeline-people"
+import { FusionEventMedia } from "./fusion-event-media"
 import { DemoCompanyIcons } from "@/components/demo-company-icons"
 import { ThemeSwitcher } from "@/components/theme-switcher"
 import {
@@ -23,8 +26,10 @@ import {
 } from "@/components/vertical-timeline"
 import {
   fusionMilestones,
+  getFusionChapterGroups,
+  getFusionTimeGroups,
   type FusionIconName,
-  type FusionTimelineEvent,
+  type FusionTimeGroup,
 } from "@/lib/fusion-timeline"
 import { evilrabbitLifeline, evilrabbitRailMarkers } from "@/lib/evilrabbit"
 
@@ -58,75 +63,137 @@ function BrandMark() {
   )
 }
 
-function getEventTimestamp(event: FusionTimelineEvent) {
-  if (!event.occurredAt) return Number.POSITIVE_INFINITY
-  const timestamp = Date.parse(event.occurredAt)
-  return Number.isFinite(timestamp) ? timestamp : Number.POSITIVE_INFINITY
+
+function FusionTimeOverview({ groups }: { groups: FusionTimeGroup[] }) {
+  return (
+    <ol className="fusion-event-list">
+      {groups.map(({ time, summary, events, participants, media }) => (
+        <li key={time} className="fusion-event-item">
+          <span className="fusion-event-dot" aria-hidden="true" />
+          <div className="min-w-0">
+            <LifelineEventWithParticipants event={{ text: summary, participants }}>
+              <div className="fusion-event-time">
+                <time dateTime={events[0]?.occurredAt}>{time}</time>
+              </div>
+              <p>{summary}</p>
+            </LifelineEventWithParticipants>
+            {media && <FusionEventMedia media={media} />}
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
 }
 
-function FusionEventGroup({ events }: { events: FusionTimelineEvent[] }) {
-  const [isExpanded, setIsExpanded] = useState(false)
-  const listId = useId()
-  const orderedEvents = useMemo(
-    () =>
-      [...events].sort(
-        (left, right) =>
-          getEventTimestamp(left) - getEventTimestamp(right),
-      ),
-    [events],
-  )
-  const visibleEvents = isExpanded ? orderedEvents : orderedEvents.slice(0, 1)
+function FusionChapters() {
+  const [scope, setScope] = useState("")
+  const [returnTo, setReturnTo] = useState("")
+  const heading = useRef<HTMLHeadingElement>(null)
+  const returnCard = useRef<HTMLButtonElement>(null)
+  const isYear = scope.length === 0
+  const isDay = scope.length === 7
+  const [year, month] = scope.split("-")
+  const groups = getFusionChapterGroups(fusionMilestones, scope)
 
-  if (events.length === 0) return null
+  useLayoutEffect(() => {
+    if (returnTo && returnCard.current) {
+      returnCard.current.focus({ preventScroll: true })
+      returnCard.current.scrollIntoView({ block: "center" })
+    } else if (scope) {
+      window.scrollTo({ top: 0, behavior: "instant" })
+      heading.current?.focus({ preventScroll: true })
+    }
+  }, [scope, returnTo])
 
   return (
-    <div className="fusion-event-group">
-      <div className="fusion-event-group-head">
-        <span>同一天的事件</span>
-        <span>{events.length} EVENTS</span>
-      </div>
-
-      <ol id={listId} className="fusion-event-list">
-        {visibleEvents.map((event) => (
-          <li key={event.id} className="fusion-event-item">
-            <span className="fusion-event-dot" aria-hidden="true" />
-            <div>
-              <div className="fusion-event-time">
-                {event.time ?? "时间未记录"}
-              </div>
-              <h3>{event.title}</h3>
-              {event.body && <p>{event.body}</p>}
-              {event.tags && event.tags.length > 0 && (
-                <div className="fusion-event-tags">
-                  {event.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      {events.length > 1 && (
-        <button
-          type="button"
-          aria-expanded={isExpanded}
-          aria-controls={listId}
-          onClick={() => setIsExpanded((current) => !current)}
-          className="fusion-event-toggle"
-        >
-          <span>
-            {isExpanded ? "收起事件" : `展开全部 ${events.length} 个事件`}
-          </span>
-          <ChevronDown
-            className={isExpanded ? "rotate-180" : undefined}
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-        </button>
+    <>
+      {!isYear && (
+        <header className="fusion-chapter-nav">
+          <button type="button" onClick={() => {
+            setReturnTo(scope)
+            setScope(isDay ? year : "")
+          }}>
+            <ArrowLeft aria-hidden="true" />
+            {isDay ? "返回月视图" : "返回年视图"}
+          </button>
+          <h1 ref={heading} tabIndex={-1}>
+            {isDay ? `${year} 年 ${Number(month)} 月 · 日视图` : `${year} 年 · 月视图`}
+          </h1>
+        </header>
       )}
-    </div>
+
+      {groups.length === 0 ? (
+        <p className="fusion-chapter-empty" role="status">当前没有事件</p>
+      ) : (
+        <VerticalTimeline key={scope}>
+          {groups.map(({ date, milestone, events, summary }, index) => {
+            const Icon = milestoneIcons[milestone.icon]
+            const [, cardMonth, cardDay] = date.split("-")
+            const label = isYear ? date : isDay ? `${Number(cardDay)} 日` : `${Number(cardMonth)} 月`
+            const title = isYear ? milestone.title : label
+            const childGroups = isDay ? [] : getFusionChapterGroups(fusionMilestones, date)
+            const timeGroups = isDay ? getFusionTimeGroups(milestone, date, events) : []
+            const eventCount = isDay ? undefined : childGroups.length
+
+            return (
+              <VerticalTimelineElement
+                key={date}
+                year={milestone.year}
+                date={isYear ? undefined : date}
+                label={label}
+                eventCount={eventCount}
+                accent={milestone.accent}
+                icon={<Icon />}
+              >
+                <div className="fusion-card-meta">
+                  {isYear && <span>{milestone.era}</span>}
+                  {isDay && <span>{Number(month)} 月</span>}
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h2>
+                  {isDay ? title : (
+                    <button
+                      ref={returnTo === date ? returnCard : undefined}
+                      type="button"
+                      className="fusion-chapter-open"
+                      aria-label={isYear ? `${title}，查看 ${date} 年月份` : `查看 ${year} 年 ${Number(cardMonth)} 月日期`}
+                      onClick={() => {
+                        setReturnTo("")
+                        setScope(date)
+                      }}
+                    >
+                      {title}<ArrowRight aria-hidden="true" />
+                    </button>
+                  )}
+                </h2>
+                {summary && <p className="fusion-card-lead">{summary}</p>}
+                {isYear && childGroups.length === 0 && (
+                  <p className="fusion-card-body">{milestone.body}</p>
+                )}
+                {isDay ? <FusionTimeOverview groups={timeGroups} /> : childGroups.length > 0 && (
+                  <ul className="fusion-chapter-overview">
+                    {childGroups.map(({ date: childDate, summary: childSummary }) => {
+                      const number = isYear ? Number(childDate.slice(5, 7)) : Number(childDate.slice(8, 10))
+                      return (
+                        <li key={childDate}>
+                          <h3><time dateTime={childDate}>{number} {isYear ? "月" : "日"}</time></h3>
+                          {childSummary && <p className="fusion-card-body">{childSummary}</p>}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+                {isYear && (
+                  <div className="fusion-tag-list">
+                    {milestone.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                )}
+              </VerticalTimelineElement>
+            )
+          })}
+        </VerticalTimeline>
+      )}
+    </>
   )
 }
 
@@ -217,37 +284,7 @@ export function TimelineFusion() {
               className="fusion-stack-frame"
               aria-label="章节竖排视图"
             >
-              <VerticalTimeline>
-                {fusionMilestones.map((milestone, index) => {
-                  const Icon = milestoneIcons[milestone.icon]
-                  const groupEvents = milestone.events ?? []
-
-                  return (
-                    <VerticalTimelineElement
-                      key={milestone.id}
-                      year={milestone.year}
-                      date={milestone.date}
-                      eventCount={groupEvents.length}
-                      accent={milestone.accent}
-                      icon={<Icon />}
-                    >
-                      <div className="fusion-card-meta">
-                        <span>{milestone.era}</span>
-                        <span>{String(index + 1).padStart(2, "0")}</span>
-                      </div>
-                      <h2>{milestone.title}</h2>
-                      <p className="fusion-card-lead">{milestone.excerpt}</p>
-                      <p className="fusion-card-body">{milestone.body}</p>
-                      <FusionEventGroup events={groupEvents} />
-                      <div className="fusion-tag-list">
-                        {milestone.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                    </VerticalTimelineElement>
-                  )
-                })}
-              </VerticalTimeline>
+              <FusionChapters />
             </motion.section>
           )}
         </AnimatePresence>

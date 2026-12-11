@@ -1,5 +1,6 @@
 .vtl-root {
   --vtl-line: color-mix(in srgb, var(--fusion-ink) 16%, transparent);
+  --vtl-axis: calc(1.25rem + 0.65rem + 1.625rem);
   position: relative;
   width: min(100%, 1120px);
   margin: 0 auto;
@@ -12,7 +13,7 @@
   position: absolute;
   top: 0;
   bottom: 4rem;
-  left: 2.25rem;
+  left: var(--vtl-axis);
   width: 1px;
   background: var(--vtl-line);
 }
@@ -90,6 +91,15 @@
   letter-spacing: 0;
 }
 
+.vtl-date[aria-current="true"] {
+  color: var(--fusion-ink);
+}
+
+.vtl-item:has(> .vtl-date[aria-current="true"]) > .vtl-node {
+  border-color: color-mix(in srgb, var(--vtl-accent) 72%, transparent);
+  background: color-mix(in srgb, var(--vtl-accent) 8%, var(--fusion-surface));
+}
+
 .vtl-card {
   position: relative;
   width: 100%;
@@ -132,12 +142,9 @@
 
 @media (min-width: 1024px) {
   .vtl-root {
+    --vtl-axis: 50%;
     padding-right: 2.5rem;
     padding-left: 2.5rem;
-  }
-
-  .vtl-root::before {
-    left: 50%;
   }
 
   .vtl-item {

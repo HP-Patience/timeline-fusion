@@ -8,6 +8,7 @@ import {
   useState,
 } from "react"
 import { createPortal } from "react-dom"
+import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { LifelinePhoto } from "./types"
 
@@ -53,13 +54,16 @@ function LightboxMedia({
   photo,
   playing,
   mediaTime,
+  interactive,
 }: {
   photo: LifelinePhoto
   playing: boolean
   mediaTime?: number
+  interactive: boolean
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const seeded = useRef(false)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     const video = videoRef.current
@@ -79,12 +83,17 @@ function LightboxMedia({
     }
   }, [playing, mediaTime])
 
+  if (failed) {
+    return <p role="status" className="grid h-full place-items-center bg-zinc-900 text-sm text-white">无法加载此媒体</p>
+  }
+
   if (!photo.video) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={photo.src}
         alt={photo.alt}
+        onError={interactive ? () => setFailed(true) : undefined}
         className="block h-full w-full object-cover"
       />
     )
@@ -99,6 +108,8 @@ function LightboxMedia({
       loop
       playsInline
       preload="auto"
+      controls={interactive && playing}
+      onError={interactive ? () => setFailed(true) : undefined}
       aria-label={photo.alt}
       className="block h-full w-full object-cover"
     />
@@ -128,6 +139,7 @@ export function LifelineLightbox({
   start,
   getHome,
   onClosed,
+  openedByClick = false,
 }: {
   photo: LifelinePhoto
   /** The card's resting tilt — animated away as the media centers. */
@@ -137,12 +149,15 @@ export function LifelineLightbox({
   /** Re-measures the card at dismiss time. */
   getHome: () => LifelineLightboxStart | null
   onClosed: () => void
+  openedByClick?: boolean
 }) {
   const target = useRef<Target | null>(null)
   if (target.current === null) target.current = computeTarget(start)
   const { left, top, width, height } = target.current
 
-  const figureRef = useRef<HTMLElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const closeTimer = useRef<number>(0)
 
   const reduceMotion = useRef(
     typeof window !== "undefined" &&
@@ -186,6 +201,7 @@ export function LifelineLightbox({
     let inner = 0
     const outer = requestAnimationFrame(() => {
       inner = requestAnimationFrame(() => {
+        if (closing.current) return
         setEntered(true)
         setTransform("translate(0px, 0px) scale(1) rotate(0deg)")
       })
@@ -209,11 +225,20 @@ export function LifelineLightbox({
     return () => root.removeEventListener("touchmove", block)
   }, [])
 
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    dialog.showModal()
+    closeButton.current?.focus({ preventScroll: true })
+    return () => dialog.close()
+  }, [])
+
   // The press that opens the card dispatches one more click right
   // after pointerup — by then the clone is mounted underneath the
   // pointer and would dismiss itself. Swallow exactly that click;
   // every later click dismisses normally.
   useEffect(() => {
+    if (openedByClick) return
     const swallow = (event: MouseEvent) => {
       event.stopPropagation()
       event.preventDefault()
@@ -226,37 +251,47 @@ export function LifelineLightbox({
       window.clearTimeout(timeout)
       window.removeEventListener("click", swallow, { capture: true })
     }
-  }, [])
+  }, [openedByClick])
+
+  const finishClose = useCallback(() => {
+    window.clearTimeout(closeTimer.current)
+    dialogRef.current?.close()
+    onClosed()
+  }, [onClosed])
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
   const dismiss = useCallback(() => {
     if (closing.current) return
     closing.current = true
+    if (openedByClick) rootRef.current?.querySelector("video")?.pause()
     if (reduceMotion) {
-      onClosed()
+      finishClose()
       return
     }
     setSettled(false) // freeze the video so the return flight is cheap
     setEntered(false)
     setTransform(toTransform(getHome() ?? start))
     // transitionend is the primary signal; this is the safety net.
-    window.setTimeout(onClosed, OPEN_MS + 120)
-  }, [reduceMotion, onClosed, toTransform, getHome, start])
+    closeTimer.current = window.setTimeout(finishClose, OPEN_MS + 120)
+  }, [reduceMotion, finishClose, toTransform, getHome, start, openedByClick])
 
   useEffect(() => {
+    if (openedByClick) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") dismiss()
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [dismiss])
+  }, [dismiss, openedByClick])
 
-  return createPortal(
+  const content = (
     <div
       ref={rootRef}
       className="fixed inset-0 z-[999] touch-none overscroll-contain"
-      role="dialog"
-      aria-modal="true"
-      aria-label={photo.alt}
+      role={openedByClick ? undefined : "dialog"}
+      aria-modal={openedByClick ? undefined : true}
+      aria-label={openedByClick ? undefined : photo.alt}
       // The portal lives under <body>, but React events still bubble up
       // the component tree — without this, a backdrop press would reach
       // the card's drag handlers and the track's scrubber.
@@ -272,12 +307,23 @@ export function LifelineLightbox({
         )}
         // Synced to the media's travel — a faster fade left the clone
         // flying over an undimmed page at the end of the dismiss.
-        style={{ transitionDuration: `${OPEN_MS}ms` }}
+        style={{ transitionDuration: reduceMotion ? "0ms" : `${OPEN_MS}ms` }}
         onClick={dismiss}
       />
+      {openedByClick && (
+        <>
+          <span tabIndex={0} className="sr-only" onFocus={() => {
+            const last = dialogRef.current?.querySelector<HTMLVideoElement>("video[controls]") ?? closeButton.current
+            last?.focus({ preventScroll: true })
+          }} />
+          <button ref={closeButton} type="button" aria-label="关闭预览" title="关闭预览" onClick={dismiss}
+            className="absolute top-4 right-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-zinc-900 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <X size={20} aria-hidden="true" />
+          </button>
+        </>
+      )}
       <figure
-        ref={figureRef}
-        className="absolute cursor-zoom-out overflow-hidden rounded-xl shadow-2xl ring-1 ring-black/10 dark:ring-white/15"
+        className={cn("absolute overflow-hidden rounded-xl shadow-2xl ring-1 ring-black/10 dark:ring-white/15", !openedByClick && "cursor-zoom-out")}
         style={{
           left,
           top,
@@ -290,10 +336,10 @@ export function LifelineLightbox({
           // re-rasterizes the shadowed, corner-clipped media mid-scale.
           willChange: "transform",
         }}
-        onClick={dismiss}
+        onClick={openedByClick ? undefined : dismiss}
         onTransitionEnd={(event) => {
           if (event.propertyName !== "transform") return
-          if (closing.current) onClosed()
+          if (closing.current) finishClose()
           else setSettled(true)
         }}
       >
@@ -301,9 +347,20 @@ export function LifelineLightbox({
           photo={photo}
           playing={settled}
           mediaTime={start.mediaTime}
+          interactive={openedByClick}
         />
       </figure>
-    </div>,
+      {openedByClick && <span tabIndex={0} className="sr-only" onFocus={() => closeButton.current?.focus({ preventScroll: true })} />}
+    </div>
+  )
+
+  return createPortal(
+    openedByClick ? (
+      <dialog ref={dialogRef} aria-label={photo.alt} className="lifeline-click-lightbox fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden bg-transparent"
+        onCancel={(event) => { event.preventDefault(); dismiss() }}>
+        {content}
+      </dialog>
+    ) : content,
     document.body,
   )
 }

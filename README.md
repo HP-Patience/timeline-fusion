@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.png" width="100%" alt="时间折页：一条时间线，两种阅读尺度">
+  <img src="./assets/readme/hero.png" width="900" alt="时间折页：一条时间线，两种阅读尺度">
 </p>
 
 <p align="center">
@@ -17,11 +17,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/showcase-rail.png" width="100%" alt="时间折页长卷视图：沿时间坐标横向浏览完整经历">
+  <img src="./assets/readme/showcase-rail-v2.png" width="900" alt="浅色模式下的时间折页长卷视图">
 </p>
 
 <p align="center">
-  <img src="./assets/readme/showcase-stack.png" width="100%" alt="时间折页章节视图：黑夜模式下沿中轴阅读事件细节">
+  <img src="./assets/readme/showcase-stack-v2.png" width="900" alt="黑夜模式下的时间折页章节视图，按月汇总年度经历">
 </p>
 
 ## 它解决什么
@@ -37,7 +37,7 @@
 - **主题**：提供明暗模式，时间线与页面共用同一套视觉变量。
 
 <p align="center">
-  <img src="./assets/readme/section-proof.png" width="100%" alt="长卷与章节两种视图">
+  <img src="./assets/readme/section-proof.png" width="900" alt="长卷与章节两种视图">
 </p>
 
 ## 本地运行
@@ -62,7 +62,7 @@ bun run start
 ```
 
 <p align="center">
-  <img src="./assets/readme/section-run.png" width="100%" alt="安装依赖并启动开发服务器">
+  <img src="./assets/readme/section-run.png" width="900" alt="安装依赖并启动开发服务器">
 </p>
 
 ## 实现方式
